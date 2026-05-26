@@ -1,4 +1,6 @@
 import React, { forwardRef } from 'react';
+import axios from 'axios'
+import Products from "../components/Products";
 
 const SortMenu = forwardRef(({ products, setData, isVisible, setVisibility }, ref) => {
     const sortBtns = [
@@ -10,16 +12,9 @@ const SortMenu = forwardRef(({ products, setData, isVisible, setVisibility }, re
     const toggleSortMenu = () => setVisibility(prev => !prev);
 
     const handleSort = (btn) => {
-        const { value, order } = btn;
-        const sortedData = [...products].sort((a, b) => {
-            if (value === "sellPrice") {
-                return order === "1" ? a.sellPrice - b.sellPrice : b.sellPrice - a.sellPrice;
-            }
-            if (value === "rating") {
-                return order === "1" ? a.rating - b.rating : b.rating - a.rating;
-            }
-            return 0;
-        });
+        const {name, value, order } = btn;
+        const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/products/${name}/sortby/${value}/${order}`);
+        const sortedData = res.data;
         setData(sortedData);
         setVisibility(false);
     };

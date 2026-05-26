@@ -35,8 +35,8 @@ router.get('/filter/bestSellers', getBestSellers)
 //Route to search for an item
 router.get('/products/search', searchProducts)
 
-//Route to sort products
-// router.get('/products/:category/sortby/:criteria/:order', sortProducts)
+// Route to sort products
+router.get('/products/:category/sortby/:criteria/:order', sortProducts)
 
 //Route to filter products
 router.get('/products/filterBy', filterProducts)

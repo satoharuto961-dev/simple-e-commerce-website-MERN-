@@ -48,7 +48,8 @@ const GenInfo = () => {
 
 export default GenInfo
 
-export const Brands = () => {
+export const 
+Brands = () => {
     const navigate = useNavigate();
 
     const data = [

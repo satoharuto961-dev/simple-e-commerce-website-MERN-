@@ -3,9 +3,16 @@ import React, { useEffect, useState } from 'react'
 import HorSlider from './HorSlider';
 
 const ShopBy = ({ filter, title }) => {
-    const [products, setProducts] = useState([]);
+    // const [products, setProducts] = useState([]);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
+
+    const products = [
+        { src: "/GenInfo/adidas.jpg", name: "Adidas", to: "/search/adidas" },
+        { src: "/GenInfo/nike.png", name: "Nike", to: "/search/nike" },
+        { src: "/GenInfo/skechers.jpg", name: "Skechers", to: "/search/skechers" },
+        { src: "/GenInfo/puma.jpg", name: "Puma", to: "/search/puma" },
+    ];
 
     useEffect(() => {
         let isMounted = true;
